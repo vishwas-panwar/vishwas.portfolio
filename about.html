@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me | Vishwas (Vashu)</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    .resume-btn {
+  display: inline-block;
+  padding: 12px 28px;
+  background: #fbfcfc;
+  color: black;
+  font-size: 1rem;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: 0.3s;
+  box-shadow: 0 0 15px #00eaff;
+}
+
+.resume-btn:hover {
+  transform: scale(1.05);
+  background: #00eaff;
+  box-shadow: 0 0 25px #00eaff;
+}
+
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+    body { background:#0f0f0f; color:white; overflow-x:hidden; }
+    a { text-decoration:none; color:white; }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px 60px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      z-index: 1000;
+    }
+    nav .logo { font-size:1.8rem; font-weight:600; }
+    nav ul { position:absolute; right:60px; display:flex; gap:30px; list-style:none; }
+    nav ul li a { color:white; font-weight:600; transition:0.3s; }
+    nav ul li a:hover { color:cyan; }
+    .menu-toggle { display:none; font-size:28px; cursor:pointer; color:white; }
+
+    /* MOBILE MENU */
+    @media (max-width: 700px) {
+      nav ul { display:none; flex-direction:column; background:rgba(0,0,0,0.6); padding:15px 25px; top:70px; right:20px; border-radius:14px; }
+      nav ul.show { display:flex; }
+      .menu-toggle { display:block; }
+    }
+
+    /* ABOUT HERO */
+    .about-hero {
+      min-height: 100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:0 10%;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .about-content { max-width:700px; z-index:5; }
+    .about-content h1 { font-size:3rem; margin-bottom:20px; }
+    .about-content p { font-size:1.2rem; opacity:0.8; line-height:1.6; margin-bottom:20px; }
+    .about-content button {
+      margin-top:20px;
+      padding:12px 30px;
+      border:none;
+      border-radius:30px;
+      background:white;
+      color:black;
+      cursor:pointer;
+      font-size:1rem;
+      transition:0.3s;
+    }
+    .about-content button:hover { transform:scale(1.05); }
+
+    /* FLOATING SHAPES */
+    .shape {
+      position:absolute;
+      width:120px;
+      height:120px;
+      background:linear-gradient(45deg, #00eaff, #00eaff);
+      border-radius:50%;
+      filter:blur(10px);
+      opacity:0.3;
+      z-index:1;
+    }
+    .shape.one { top:10%; left:70%; }
+    .shape.two { top:70%; left:20%; }
+    .shape.three { top:50%; left:50%; width:150px; height:150px; }
+
+    /* SKILLS SECTION */
+    .skills {
+      padding:100px 10%;
+      text-align:center;
+      z-index:5;
+    }
+    .skills h2 { font-size:2.5rem; margin-bottom:40px; }
+    .skill-box {
+      background:#1a1a1a;
+      padding:25px 35px;
+      border-radius:18px;
+      display:inline-block;
+      margin:15px;
+      font-size:1.2rem;
+      border:2px solid rgba(0,255,255,0.3);
+      box-shadow:0 0 12px rgba(0,255,255,0.3);
+      transition:0.3s;
+    }
+    .skill-box:hover {
+      transform:translateY(-6px) scale(1.05);
+      border-color:rgba(0,255,255,0.8);
+      box-shadow:0 0 20px rgba(0,255,255,0.7);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align:center;
+      padding:50px 10%;
+      font-size:1rem;
+      color:rgba(255,255,255,0.6);
+    }
+
+    /* SMOOTH SCROLL */
+    html { scroll-behavior: smooth; }
+
+    /* RESPONSIVE */
+    @media (max-width:900px){
+      .about-content h1 { font-size:2.5rem; }
+      .about-content p { font-size:1rem; }
+    }
+    @media (max-width:600px){
+      nav { padding:15px 20px; }
+      nav ul { right:15px; gap:15px; }
+      .about-content h1 { font-size:2rem; }
+      .about-content p { font-size:0.95rem; }
+      .skill-box { font-size:1rem; padding:20px 25px; }
+    }
+/* ---------------- RESPONSIVE DESIGN ---------------- */
+
+/* Large tablets & small laptops (max-width: 1100px) */
+@media (max-width: 1100px) {
+  .about-content h1 { font-size:2.5rem; }
+  .about-content p { font-size:1.1rem; }
+  .skills h2 { font-size:2.2rem; }
+  .skill-box { padding:22px 30px; font-size:1.1rem; }
+}
+
+/* Tablets (max-width: 900px) */
+@media (max-width: 900px) {
+  .about-hero {
+    padding: 80px 8%;
+  }
+  .about-content h1 { font-size:2.2rem; }
+  .about-content p { font-size:1rem; }
+  .skills h2 { font-size:2rem; }
+  .skill-box { padding:20px 25px; font-size:1rem; margin:12px; }
+  .shape.one, .shape.two, .shape.three { width:100px; height:100px; opacity:0.25; }
+}
+
+/* Mobile Devices (max-width: 600px) */
+@media (max-width: 600px) {
+  nav { padding:15px 20px; }
+  nav ul { right:15px; gap:12px; }
+  .about-hero {
+    flex-direction: column;
+    text-align:center;
+    padding:60px 5%;
+  }
+  .about-content h1 { font-size:1.8rem; }
+  .about-content p { font-size:0.95rem; line-height:1.5; }
+  .about-content button { padding:10px 25px; font-size:0.95rem; }
+  .skills h2 { font-size:1.8rem; }
+  .skill-box { width:100%; max-width:300px; font-size:0.95rem; padding:18px 22px; margin:10px auto; display:block; }
+  .shape.one, .shape.two, .shape.three { width:80px; height:80px; opacity:0.2; }
+  #backToTop { bottom:20px; right:20px; width:40px; height:40px; font-size:20px; }
+}
+
+/* Very small phones (max-width: 400px) */
+@media (max-width: 400px) {
+  .about-content h1 { font-size:1.5rem; }
+  .about-content p { font-size:0.9rem; }
+  .skills h2 { font-size:1.6rem; }
+  .skill-box { font-size:0.9rem; padding:15px 20px; }
+  .shape.one, .shape.two, .shape.three { width:60px; height:60px; opacity:0.15; }
+}
+/* ---------- CUSTOM GLOW CURSOR ---------- */
+.custom-cursor {
+  width: 22px;
+  height: 22px;
+  position: fixed;
+  border: 2px solid cyan;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease-out, background 0.15s, box-shadow 0.15s;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  box-shadow: 0 0 20px cyan;
+}
+
+/* Click effect */
+.custom-cursor.click {
+  transform: translate(-50%, -50%) scale(0.5);
+  background: cyan;
+  box-shadow: 0 0 35px cyan;
+}
+body {
+  cursor: none !important;
+}
+
+/* Hire Me Button */
+.hire-me-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 25px;
+  background: cyan;
+  color: black;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 0 15px cyan;
+  z-index: 9999;
+  transition: 0.3s ease;
+}
+
+.hire-me-btn:hover {
+  box-shadow: 0 0 20px white;
+  transform: scale(1.1);
+}
+
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Vishwas (Vashu)</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#projects">Work</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="index.html#contact-new">Contact</a></li>
+    </ul>
+    <div class="menu-toggle" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></div>
+  </nav>
+
+  <!-- ABOUT HERO -->
+  <section class="about-hero">
+    <div class="shape one"></div>
+    <div class="shape two"></div>
+    <div class="shape three"></div>
+
+    <div class="about-content">
+      <h1>Vishwas Panwar (Vashu)</h1>
+      <p>Creative Graphic Designer specializing in Branding & Digital Art.</p>
+      <p>From Uttarakhand, currently pursuing B.Tech CSE (AIDS), with 2 years of graphic design experience.</p>
+      <p>Apart from designing, I enjoy gaming and creating content.</p>
+      <a href="resume.png" download="Vishwas_Panwar_Resume.png" class="resume-btn">
+  Download Resume
+</a>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills">
+    <h2>My Tools & Skills</h2>
+    <div class="skill-box">Photoshop</div>
+    <div class="skill-box">Illustrator</div>
+    <div class="skill-box">Canva</div>
+    <div class="skill-box">Logo Design</div>
+    <div class="skill-box">Thumbnail Design</div>
+    <div class="skill-box">Posters</div>
+    <div class="skill-box">Social Media Campaigns</div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 Vishwas (Vashu). All rights reserved.
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.querySelector("nav ul").classList.toggle("show");
+    }
+
+    document.querySelectorAll("nav ul li a").forEach(link=>{
+      link.addEventListener("click",()=>{
+        const menu=document.querySelector("nav ul");
+        if(menu.classList.contains("show")) menu.classList.remove("show");
+      });
+    });
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script>
+    gsap.to('.shape.one', {x:40, y:30, duration:6, repeat:-1, yoyo:true, ease:'sine.inOut'});
+    gsap.to('.shape.two', {x:-40, y:-30, duration:5, repeat:-1, yoyo:true, ease:'sine.inOut'});
+    gsap.to('.shape.three', {x:20, y:40, duration:7, repeat:-1, yoyo:true, ease:'sine.inOut'});
+  </script>
+<div class="custom-cursor"></div>
+
+<script>
+  const cursor = document.querySelector(".custom-cursor");
+
+  document.addEventListener("mousemove", (e) => {
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+  });
+
+  document.addEventListener("click", () => {
+    cursor.classList.add("click");
+    setTimeout(() => cursor.classList.remove("click"), 80);
+  });
+</script>
+<audio id="clickSound" src="click.mp3"></audio>
+<script>
+const hoverSound = document.getElementById("hoverSound");
+const clickSound = document.getElementById("clickSound");
+clickSound.volume = 0.5;
+
+// Elements that should play hover sound
+const hoverItems = document.querySelectorAll("button, .card, nav ul li, .icon-btn");
+
+// Click sound
+document.addEventListener("click", () => {
+  clickSound.currentTime = 0;
+  clickSound.play();
+});
+</script>
+<a href="index.html#contact-new" class="hire-me-btn">Hire Me</a>
+</body>
+</html>

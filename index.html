@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vishwas Panwar</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    html {
+  scroll-behavior: smooth;
+}
+
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+    body { background:#0f0f0f; color:white; overflow-x:hidden; }
+
+    /* Fade-up elements default hidden */
+    .fade-up { 
+      opacity:0; 
+      transform:translateY(40px); 
+      will-change:opacity, transform;
+    }
+
+    /* NAVBAR */
+    nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 60px;
+  display: flex;
+  justify-content: flex-start;   /* shifted to LEFT */
+  align-items: center;
+  z-index: 1000;
+}
+
+    nav .logo { font-size:1.8rem; font-weight:600; }
+    nav ul {
+      position:absolute; 
+      right:60px;
+      display:flex; 
+      gap:30px;
+      list-style:none;
+    }
+    nav ul li { cursor:pointer; opacity:0.8; transition:0.3s; }
+    nav ul li:hover { opacity:1; }
+
+    /* HERO SECTION */
+    .hero {
+      height:100vh;
+      display:flex;
+      align-items:center;
+      padding:0 10%;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-text { max-width:600px; z-index:5; }
+    .hero h1 { font-size:4rem; margin-bottom:20px; }
+    .hero p { font-size:1.2rem; opacity:0.8; margin-bottom:40px; }
+    .hero button {
+      padding:12px 30px;
+      border:none;
+      font-size:1rem;
+      border-radius:30px;
+      background:white;
+      color:black;
+      cursor:pointer; 
+      transition:0.3s;
+    }
+    .hero button:hover { transform:scale(1.05); }
+
+    /* HERO IMAGE */
+    .hero-img { margin-left:auto; z-index:5; }
+    .hero-img img {
+      width:380px;
+      height:480px;
+      object-fit:cover;
+      border-radius:50%;
+      border:2px solid #00eaff;
+      box-shadow:0 0 20px #00eaff;
+    }
+
+    /* FLOATING SHAPES */
+    .shape {
+      position:absolute;
+      width:120px;
+      height:120px;
+      background:linear-gradient(45deg, #00eaff, #00eaff);
+      border-radius:50%;
+      filter:blur(10px);
+      opacity:0.4;
+      z-index:1;
+    }
+    .shape.one { top:10%; left:70%; }
+    .shape.two { top:70%; left:20%; }
+    .shape.four { top:20%; left:5%; width:140px; height:140px; }
+    .shape.five { top:80%; left:60%; width:100px; height:100px; }
+
+    /* TOOLS */
+    #tools { padding:100px 10%; text-align:center; }
+    .tool-box {
+      background:#1a1a1a;
+      padding:25px 35px;
+      border-radius:18px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-size:1.2rem;
+      border:2px solid rgba(0,255,255,0.3);
+      box-shadow:0 0 12px rgba(0,255,255,0.3);
+      transition:0.3s;
+    }
+    .tool-box:hover {
+      transform:translateY(-6px) scale(1.05);
+      border-color:rgba(0,255,255,0.8);
+      box-shadow:0 0 20px rgba(0,255,255,0.7);
+    }
+    .tool-box img { width:35px; height:35px; }
+
+    /* PROJECTS */
+    .projects { padding:100px 10%; }
+    .projects h2 { text-align:center; font-size:2.5rem; margin-bottom:40px; }
+    .grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+      gap:30px;
+    }
+    .card {
+      background:#1a1a1a;
+      padding:20px;
+      border-radius:20px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .card:hover { transform:translateY(-8px); }
+    .card img { width:100%; border-radius:14px; margin-bottom:15px; }
+
+    /* CONTACT */
+    .contact-new { padding:120px 10%; text-align:center; }
+    .social-bar {
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+      margin-top: 40px;
+    }
+    .icon-btn {
+      width:60px;
+      height:60px;
+      background:#111;
+      border-radius:50%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:24px;
+      color:cyan;
+      border:2px solid cyan;
+      transition:0.3s;
+      box-shadow:0 0 10px cyan, 0 0 20px rgba(0,255,255,0.3);
+    }
+    .icon-btn:hover {
+      background:cyan;
+      color:black;
+      transform:translateY(-8px) scale(1.05);
+    }
+    #tools h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+/* ---------------- RESPONSIVE DESIGN ---------------- */
+
+/* Large tablets & small laptops (max-width: 1100px) */
+@media (max-width: 1100px) {
+  .hero h1 { font-size: 3rem; }
+  .hero-img img { width: 300px; height: 380px; }
+}
+
+/* Tablets (max-width: 900px) */
+@media (max-width: 900px) {
+
+  nav {
+    padding: 20px 30px;
+  }
+  nav ul {
+    gap: 20px;
+    right: 30px;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    height: auto;
+    padding-top: 130px;
+    gap: 40px;
+  }
+
+  .hero-text {
+    max-width: 100%;
+  }
+
+  .hero-img img {
+    width: 260px;
+    height: 340px;
+  }
+
+  /* Shapes behind content */
+  .shape {
+    filter: blur(20px);
+    opacity: 0.3;
+  }
+}
+
+/* Mobile Devices (max-width: 600px) */
+@media (max-width: 600px) {
+
+  nav .logo {
+    font-size: 1.4rem;
+  }
+
+  nav ul {
+    gap: 12px;
+    right: 15px;
+  }
+
+  .hero h1 {
+    font-size: 2.3rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .hero-img img {
+    width: 200px;
+    height: 260px;
+  }
+
+  #tools h2,
+  .projects h2,
+  .contact-new h2 {
+    font-size: 2rem;
+  }
+
+  .tool-box {
+    width: 100%;
+    justify-content: center;
+    font-size: 1rem;
+  }
+
+  .icon-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+  }
+
+  .social-bar {
+    gap: 15px;
+  }
+}
+
+/* Very small phones (max-width: 400px) */
+@media (max-width: 400px) {
+
+  nav {
+    padding: 15px 20px;
+  }
+
+  nav ul {
+    display: none;  /* hides navbar menu on ultra-small phones */
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero-img img {
+    width: 170px;
+    height: 220px;
+  }
+}
+/* ---------- Mobile Menu ---------- */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: white;
+}
+
+/* Hide menu on mobile */
+@media (max-width: 700px) {
+  nav ul {
+    display: none;
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    padding: 15px 25px;
+    border-radius: 14px;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 999;
+  }
+
+  nav ul.show {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+nav ul li a {
+  text-decoration: none;  /* removes underline */
+  color: white;           /* matches your menu font */
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+nav ul li a:hover {
+  opacity: 1;
+  color: cyan;            /* optional hover color */
+}
+
+ /* FOOTER */
+    footer {
+      text-align:center;
+      padding:50px 10%;
+      font-size:1rem;
+      color:rgba(255,255,255,0.6);
+    }
+/* Animated Work Button */
+#workBtn {
+  padding: 12px 30px;
+  border: none;
+  font-size: 1rem;
+  border-radius: 30px;
+  background: white;
+  color: black;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px #00eaff, 0 0 20px rgba(0,255,255,0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+#workBtn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #00eaff, 0 0 40px rgba(0,255,255,0.5);
+}
+
+/* Work Button Hover Animation */
+#workBtn {
+  padding: 12px 30px;
+  border: none;
+  font-size: 1rem;
+  border-radius: 30px;
+  background: white;
+  color: black;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px #00eaff, 0 0 20px rgba(0,255,255,0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+#workBtn:hover {
+  transform: scale(1.05);
+  color: white;
+  background: #00eaff;
+  box-shadow: 0 0 20px #00eaff, 0 0 40px rgba(0,255,255,0.6);
+}
+
+/* ---------- CUSTOM GLOW CURSOR ---------- */
+.custom-cursor {
+  width: 22px;
+  height: 22px;
+  position: fixed;
+  border: 2px solid cyan;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease-out, background 0.15s, box-shadow 0.15s;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  box-shadow: 0 0 20px cyan;
+}
+
+/* Click effect */
+.custom-cursor.click {
+  transform: translate(-50%, -50%) scale(0.5);
+  background: cyan;
+  box-shadow: 0 0 35px cyan;
+}
+body {
+  cursor: none !important;
+}
+
+/* PRELOADER */
+#preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #0d0d0d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.typing-name {
+  color: cyan;
+  font-size: 32px;
+  font-weight: bold;
+  font-family: 'Poppins', sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid cyan;
+  width: 0;
+  animation: typing 1s steps(20) forwards, blink 0.7s infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 150px; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* Hire Me Button */
+.hire-me-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 25px;
+  background: cyan;
+  color: black;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 0 15px cyan;
+  z-index: 9999;
+  transition: 0.3s ease;
+}
+
+.hire-me-btn:hover {
+  box-shadow: 0 0 20px white;
+  transform: scale(1.1);
+}
+
+  </style>
+</head>
+
+<body>
+
+  <div id="preloader">
+  <div class="typing-name">Vishwas</div>
+</div>
+
+
+  <nav>
+    <div class="logo">Vishwas (Vashu)</div>
+    <ul>
+  <li><a href="index.html">Home</a></li>
+  <li><a href="#projects" onclick="toggleMenu()">Work</a></li>
+  <li><a href="about.html">About</a></li>
+  <li><a href="#contact-new" onclick="toggleMenu()">Contact</a></li>
+</ul>
+
+    <div class="menu-toggle" onclick="toggleMenu()">
+  <i class="fa-solid fa-bars"></i>
+</div>
+
+  </nav>
+
+  <section class="hero">
+    <div class="shape one"></div>
+    <div class="shape two"></div>
+    <div class="shape four"></div>
+    <div class="shape five"></div>
+
+    <div class="hero-text">
+      <h1 class="fade-up">I’m a Graphic Designer</h1>
+      <p class="fade-up">Branding • Posters • Social Media Design</p>
+      <button class="fade-up" id="workBtn" onclick="window.open('https://drive.google.com/drive/folders/1NIjMRmREDyc8GpkLsKbUPtdHM31mvmiD?usp=drive_link')">My Works</button>
+    </div>
+
+    <div class="hero-img fade-up">
+      <img src="vashu.jpg" alt="My Photo">
+    </div>
+  </section>
+
+  <section id="tools">
+    <h2 class="fade-up">Tools I Use</h2>
+
+    <div style="display:flex; justify-content:center; gap:40px; flex-wrap:wrap; margin-top:40px;">
+
+      <div class="tool-box fade-up">
+        <img src="photoshop.png" alt="photoshop">
+        Photoshop
+      </div>
+
+      <div class="tool-box fade-up">
+        <img src="illustrator.png" alt="illustrator">
+        Illustrator
+      </div>
+
+      <div class="tool-box fade-up">
+        <img src="canva.png" alt="canva">
+        Canva
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projects" class="projects">
+    <h2 class="fade-up">My Work</h2>
+
+    <div class="grid">
+      <div class="card fade-up"><img src="logo.png"><h3>Branding Project</h3><p>Complete logo & identity design.</p></div>
+      <div class="card fade-up"><img src="poster.jpg"><h3>Poster Series</h3><p>Bold, creative poster collection.</p></div>
+      <div class="card fade-up"><img src="social.jpg"><h3>Social Media Kit</h3><p>Clean and trendy layouts.</p></div>
+      <div class="card fade-up"><img src="thumb.jpg"><img src="thumb2.png"><h3>Youtube Project</h3><p>Clean and thumbnails, logo.</p></div>
+    </div>
+  </section>
+
+  <section id="contact-new" class="contact-new">
+    <h2>Contact Me</h2>
+    <p>Let’s connect and create something amazing.</p>
+
+    <div class="social-bar">
+      <a href="mailto:phoenixgamer4321@gmail.com" class="icon-btn" title="Email"><i class="fas fa-envelope"></i></a>
+      <a href="https://wa.me/919548901274" target="_blank" class="icon-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://instagram.com/yourprofile" target="_blank" class="icon-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://linkedin.com/in/yourprofile" target="_blank" class="icon-btn" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 Vishwas Panwar. All rights reserved.
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script>
+function toggleMenu() {
+  document.querySelector("nav ul").classList.toggle("show");
+}
+
+// Close mobile menu when clicking a link
+document.querySelectorAll("nav ul li a").forEach(link => {
+  link.addEventListener("click", () => {
+    const menu = document.querySelector("nav ul");
+    if(menu.classList.contains("show")) {
+      menu.classList.remove("show");
+    }
+  });
+});
+
+</script>
+
+
+  <script>
+    window.onload = () => {
+
+      gsap.fromTo(".fade-up",
+        { opacity:0, y:40 },
+        { opacity:1, y:0, duration:1.2, stagger:0.2, ease:"power3.out" }
+      );
+
+      gsap.to('.shape.one', {x:40, y:30, duration:6, repeat:-1, yoyo:true, ease:'sine.inOut'});
+      gsap.to('.shape.two', {x:-40, y:-30, duration:5, repeat:-1, yoyo:true, ease:'sine.inOut'});
+      gsap.to('.shape.four', {x:-50, y:40, duration:8, repeat:-1, yoyo:true, ease:'sine.inOut'});
+      gsap.to('.shape.five', {x:20, y:50, duration:6, repeat:-1, yoyo:true, ease:'sine.inOut'});
+    };
+    // Continuous pulse glow for Work button
+gsap.to("#workBtn", {
+  boxShadow: "0 0 15px #00eaff, 0 0 30px rgba(0,255,255,0.6)",
+  repeat: -1,
+  yoyo: true,
+  duration: 1.5,
+  ease: "power1.inOut"
+});
+
+  </script>
+  <script>
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      document.getElementById("preloader").style.opacity = "0";
+      setTimeout(() => {
+        document.getElementById("preloader").style.display = "none";
+      }, 300);
+    }, 1200);
+  });
+</script>
+
+<div class="custom-cursor"></div>
+
+<script>
+  const cursor = document.querySelector(".custom-cursor");
+
+  document.addEventListener("mousemove", (e) => {
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+  });
+
+  document.addEventListener("click", () => {
+    cursor.classList.add("click");
+    setTimeout(() => cursor.classList.remove("click"), 80);
+  });
+</script>
+<audio id="clickSound" src="click.mp3"></audio>
+<script>
+const hoverSound = document.getElementById("hoverSound");
+const clickSound = document.getElementById("clickSound");
+clickSound.volume = 0.5;
+
+// Elements that should play hover sound
+const hoverItems = document.querySelectorAll("button, .card, nav ul li, .icon-btn");
+
+// Click sound
+document.addEventListener("click", () => {
+  clickSound.currentTime = 0;
+  clickSound.play();
+});
+</script>
+<a href="#contact-new" class="hire-me-btn">Hire Me</a>
+
+</body>
+</html>
